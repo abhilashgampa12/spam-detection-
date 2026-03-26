@@ -1,0 +1,95 @@
+# SocialNet - Minimal Requirements
+# ================================
+
+# ESSENTIAL SYSTEM REQUIREMENTS
+# =============================
+
+# Java Runtime Environment
+java>=17.0.0
+
+# Build Tool (Choose one)
+maven>=3.6.0
+# OR
+gradle>=8.0.0
+
+# Database (Choose one)
+mysql>=8.0.0       # Production (external)
+
+# SPRING BOOT DEPENDENCIES
+# ========================
+
+spring-boot-starter-web>=3.2.0
+spring-boot-starter-thymeleaf>=3.2.0
+spring-boot-starter-data-jpa>=3.2.0
+spring-boot-starter-validation>=3.2.0
+mysql-connector-java>=8.0.33
+jackson-databind>=2.15.0
+
+# FRONTEND
+# =========
+
+tailwindcss>=3.0.0  # Via CDN
+
+# TEMPLATE ENGINE
+# ===============
+
+thymeleaf>=3.1.0
+thymeleaf-spring6>=3.1.0
+
+# DATABASE TABLES
+# ===============
+
+users
+posts
+comments
+messages
+user_friends
+user_friend_requests
+user_sent_requests
+post_likes
+
+# CONFIGURATION FILES
+# ===================
+
+application.properties
+application-mysql.properties
+pom.xml
+database/socialnet_mysql_setup.sql
+
+# BROWSER REQUIREMENTS
+# ====================
+
+# Modern browser (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+
+# NETWORK
+# ========
+
+# Local: localhost:8080
+# H2 Console: localhost:8080/h2-console
+
+# PERFORMANCE
+# ===========
+
+# RAM: 512MB minimum, 2GB+ recommended
+# Storage: 100MB minimum
+# CPU: 1 core minimum, 2+ cores recommended
+
+# DEMO ACCOUNTS
+# =============
+
+admin@demo.com / admin123
+user@demo.com / user123
+sarah@demo.com / sarah123
+
+# INSTALLATION
+# ============
+
+# 1. Install Java 17+
+# 2. Install Maven: install-maven.bat
+# 3. Build: mvn clean compile
+# 4. Run: mvn spring-boot:run
+# 5. Access: http://localhost:8080
+
+# ================================
+# END OF MINIMAL REQUIREMENTS
+# ================================ 

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends - Social Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/feed" class="text-xl font-bold text-gray-900">Spam Text Detection Over Social Media Usage: A Supervised Sampling Approach for the Social Web of Things</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="/feed" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Feed</a>
+                    <a href="/friends" class="text-blue-600 hover:text-blue-700 px-3 py-2 rounded-md text-sm font-medium">Friends</a>
+                    <a href="/messages" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Messages</a>
+                    <a href="/profile" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Profile</a>
+                    <a href="/admin" th:if="${currentUser.username == 'admin'}" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Admin</a>
+                    
+                    <div class="flex items-center space-x-3">
+                        <img th:if="${currentUser.avatar}" th:src="${currentUser.avatar}" alt="Avatar" class="w-8 h-8 rounded-full">
+                        <div th:unless="${currentUser.avatar}" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold text-sm" th:text="${currentUser.fullName.substring(0, 1)}">U</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="text-gray-900 font-medium" th:text="${currentUser.fullName}">User Name</p>
+                            <p class="text-gray-500" th:text="${currentUser.username}">username</p>
+                        </div>
+                        <a href="/logout" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div th:if="${success}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
+            <span th:text="${success}">Success message</span>
+        </div>
+    </div>
+    
+    <div th:if="${error}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <span th:text="${error}">Error message</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Friends</h1>
+            
+            <!-- Tabs -->
+            <div class="flex gap-4 mb-6">
+                <button onclick="showTab('friends')" class="tab-btn active px-4 py-2 rounded-lg font-medium transition-colors">
+                    My Friends (<span th:text="${friends.size()}">0</span>)
+                </button>
+                <button onclick="showTab('requests')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-colors">
+                    Requests (<span th:text="${friendRequests.size()}">0</span>)
+                </button>
+                <button onclick="showTab('discover')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-colors">
+                    Discover People
+                </button>
+            </div>
+
+            <!-- Friends Tab -->
+            <div id="friends-tab" class="tab-content">
+                <div th:if="${friends.empty}" class="text-center py-12">
+                    <div class="text-gray-500">
+                        <svg class="mx-auto h-12 w-12 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        </svg>
+                        <h3 class="text-lg font-medium">No friends yet</h3>
+                        <p>Start connecting with people!</p>
+                    </div>
+                </div>
+                
+                <div th:each="friend : ${friends}" class="flex items-center justify-between p-4 border-b border-gray-200 last:border-b-0">
+                    <div class="flex items-center space-x-3">
+                        <img th:if="${friend.avatar}" th:src="${friend.avatar}" alt="Avatar" class="avatar">
+                        <div th:unless="${friend.avatar}" class="avatar bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold" th:text="${friend.fullName.substring(0, 1)}">U</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900" th:text="${friend.fullName}">User Name</h3>
+                            <p class="text-sm text-gray-500" th:text="${friend.username}">username</p>
+                            <p class="text-sm text-gray-600" th:text="${friend.bio}">Bio</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <a th:href="@{/messages/{id}(id=${friend.id})}" class="btn-primary text-sm">Message</a>
+                        <form th:action="@{/friends/remove/{id}(id=${friend.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn-danger text-sm" onclick="return confirm('Remove this friend?')">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requests Tab -->
+            <div id="requests-tab" class="tab-content hidden">
+                <div th:if="${friendRequests.empty}" class="text-center py-12">
+                    <div class="text-gray-500">
+                        <svg class="mx-auto h-12 w-12 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        </svg>
+                        <h3 class="text-lg font-medium">No friend requests</h3>
+                        <p>You're all caught up!</p>
+                    </div>
+                </div>
+                
+                <div th:each="request : ${friendRequests}" class="flex items-center justify-between p-4 border-b border-gray-200 last:border-b-0">
+                    <div class="flex items-center space-x-3">
+                        <img th:if="${request.avatar}" th:src="${request.avatar}" alt="Avatar" class="avatar">
+                        <div th:unless="${request.avatar}" class="avatar bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold" th:text="${request.fullName.substring(0, 1)}">U</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900" th:text="${request.fullName}">User Name</h3>
+                            <p class="text-sm text-gray-500" th:text="${request.username}">username</p>
+                            <p class="text-sm text-gray-600" th:text="${request.bio}">Bio</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <form th:action="@{/friends/accept/{id}(id=${request.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn-primary text-sm">Accept</button>
+                        </form>
+                        <form th:action="@{/friends/reject/{id}(id=${request.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn-secondary text-sm">Reject</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discover Tab -->
+            <div id="discover-tab" class="tab-content hidden">
+                <div th:if="${discoverUsers.empty}" class="text-center py-12">
+                    <div class="text-gray-500">
+                        <svg class="mx-auto h-12 w-12 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <h3 class="text-lg font-medium">No users to discover</h3>
+                        <p>You've found everyone!</p>
+                    </div>
+                </div>
+                
+                <div th:each="user : ${discoverUsers}" class="flex items-center justify-between p-4 border-b border-gray-200 last:border-b-0">
+                    <div class="flex items-center space-x-3">
+                        <img th:if="${user.avatar}" th:src="${user.avatar}" alt="Avatar" class="avatar">
+                        <div th:unless="${user.avatar}" class="avatar bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold" th:text="${user.fullName.substring(0, 1)}">U</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900" th:text="${user.fullName}">User Name</h3>
+                            <p class="text-sm text-gray-500" th:text="${user.username}">username</p>
+                            <p class="text-sm text-gray-600" th:text="${user.bio}">Bio</p>
+                        </div>
+                    </div>
+                    <form th:action="@{/friends/request/{id}(id=${user.id})}" method="post" style="display: inline;">
+                        <button type="submit" class="btn-primary text-sm">Add Friend</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.add('hidden'));
+            
+            // Remove active class from all tab buttons
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+            event.target.classList.add('active', 'bg-blue-600', 'text-white');
+        }
+        
+        // Auto-hide flash messages
+        setTimeout(function() {
+            const flashMessages = document.querySelectorAll('.bg-green-50, .bg-red-50');
+            flashMessages.forEach(function(message) {
+                message.style.opacity = '0';
+                setTimeout(function() {
+                    message.remove();
+                }, 300);
+            });
+        }, 5000);
+    </script>
+</body>
+</html> 

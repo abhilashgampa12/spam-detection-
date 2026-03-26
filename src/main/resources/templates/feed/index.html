@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - Social Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .post-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease-in-out;
+        }
+        .post-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .like-button {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+        }
+        .like-button:hover {
+            color: #ef4444;
+        }
+        .like-button.liked {
+            color: #ef4444;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.2s ease-in-out;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/feed" class="text-xl font-bold text-gray-900">Spam Text Detection Over Social Media Usage: A Supervised Sampling Approach for the Social Web of Things</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="/feed" class="text-blue-600 hover:text-blue-700 px-3 py-2 rounded-md text-sm font-medium">Feed</a>
+                    <a href="/friends" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Friends</a>
+                    <a href="/messages" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Messages</a>
+                    <a href="/profile" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Profile</a>
+                    <a href="/admin" th:if="${currentUser.username == 'admin'}" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Admin</a>
+                    
+                    <div class="flex items-center space-x-3">
+                        <img th:if="${currentUser.avatar}" th:src="${currentUser.avatar}" alt="Avatar" class="avatar">
+                        <div th:unless="${currentUser.avatar}" class="avatar bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold" th:text="${currentUser.fullName.substring(0, 1)}">U</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="text-gray-900 font-medium" th:text="${currentUser.fullName}">User Name</p>
+                            <p class="text-gray-500" th:text="${currentUser.username}">username</p>
+                        </div>
+                        <a href="/logout" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div th:if="${success}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
+            <span th:text="${success}">Success message</span>
+        </div>
+    </div>
+    
+    <div th:if="${error}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <span th:text="${error}">Error message</span>
+        </div>
+    </div>
+    
+    <div th:if="${warning}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 rounded-lg">
+            <span th:text="${warning}">Warning message</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Create Post Form -->
+        <div class="post-card mb-8">
+            <form th:action="@{/post/create}" method="post" class="space-y-4" enctype="multipart/form-data">
+                <div class="flex items-start space-x-3">
+                    <img th:if="${currentUser.avatar}" th:src="${currentUser.avatar}" alt="Avatar" class="avatar">
+                    <div th:unless="${currentUser.avatar}" class="avatar bg-gray-300 flex items-center justify-center">
+                        <span class="text-gray-600 font-semibold" th:text="${currentUser.fullName.substring(0, 1)}">U</span>
+                    </div>
+                    <div class="flex-1">
+                        <textarea
+                            name="content"
+                            placeholder="What's on your mind?"
+                            class="input-field resize-none"
+                            rows="3"
+                            required
+                        ></textarea>
+                        <div class="flex space-x-2 mt-2">
+                            <div class="flex-1">
+                                <label for="imageFile" class="btn-primary block text-center cursor-pointer mb-1">Upload Image</label>
+                                <input id="imageFile" type="file" name="imageFile" accept="image/*" class="hidden" />
+                            </div>
+                            <div class="flex-1">
+                                <label for="videoFile" class="btn-primary block text-center cursor-pointer mb-1">Upload Video</label>
+                                <input id="videoFile" type="file" name="videoFile" accept="video/*" class="hidden" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="btn-primary">
+                        Post
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Posts Feed -->
+        <div th:if="${posts.empty}" class="text-center py-12">
+            <div class="text-gray-500">
+                <svg class="mx-auto h-12 w-12 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+                <h3 class="text-lg font-medium">No posts yet</h3>
+                <p>Be the first to share something!</p>
+            </div>
+        </div>
+
+        <!-- Post Cards -->
+        <div th:each="post : ${posts}" class="post-card">
+            <div th:if="${post.spam}" class="spam-warning mb-4">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    This post has been flagged as potential spam
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 mb-4">
+                <img th:if="${post.user.avatar}" th:src="${post.user.avatar}" alt="Avatar" class="avatar">
+                <div th:unless="${post.user.avatar}" class="avatar bg-gray-300 flex items-center justify-center">
+                    <span class="text-gray-600 font-semibold" th:text="${post.user.fullName.substring(0, 1)}">U</span>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-semibold text-gray-900" th:text="${post.user.fullName}">User Name</h3>
+                            <p class="text-sm text-gray-500" th:text="${post.user.username}">username</p>
+                        </div>
+                        <div class="text-sm text-gray-500" th:text="${#temporals.format(post.timestamp, 'MMM dd, yyyy HH:mm')}">Date</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <p class="text-gray-800" th:text="${post.content}">Post content</p>
+                <img th:if="${post.image}" th:src="@{${post.image}}" alt="Post Image" class="mt-2 mb-2 rounded-lg max-h-80 max-w-full" />
+                <video th:if="${post.video}" th:src="@{${post.video}}" controls class="mt-2 mb-2 rounded-lg max-h-80 max-w-full w-full"></video>
+            </div>
+            
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button 
+                        th:data-post-id="${post.id}"
+                        th:class="${post.likes.contains(currentUser.id)} ? 'like-button liked' : 'like-button'"
+                        th:onclick="'likePost(' + ${post.id} + ')'"
+                        class="flex items-center space-x-1"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span th:text="${post.likes.size()}">0</span>
+                    </button>
+                    <span class="text-gray-500 text-sm" th:text="${post.comments.size()} + ' comments'">0 comments</span>
+                </div>
+                
+                <div th:if="${post.user.id == currentUser.id}" class="flex space-x-2">
+                    <form th:action="@{/post/{id}/delete(id=${post.id})}" method="post" style="display: inline;">
+                        <button type="submit" class="text-red-600 hover:text-red-700 text-sm" 
+                                onclick="return confirm('Are you sure you want to delete this post?')">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <!-- Comments Section -->
+            <div class="mt-4">
+                <div th:each="comment : ${post.comments}" class="mb-2">
+                    <span class="font-semibold text-gray-800" th:text="${comment.user.fullName}">User</span>:
+                    <span th:text="${comment.content}">Comment content</span>
+                    <span class="text-xs text-gray-400 ml-2" th:text="${#temporals.format(comment.timestamp, 'MMM dd, yyyy HH:mm')}">Date</span>
+                </div>
+                <form th:action="@{/post/{id}/comment(id=${post.id})}" method="post" class="flex space-x-2 mt-2">
+                    <input type="text" name="content" class="input-field flex-1" placeholder="Add a comment..." required />
+                    <button type="submit" class="btn-primary">Comment</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pagination removed for List<Post> version -->
+    </main>
+
+    <script>
+        // Like button functionality
+        function likePost(postId) {
+            fetch(`/post/${postId}/like`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    const button = document.querySelector(`[data-post-id="${postId}"]`);
+                    button.classList.toggle('liked');
+                    // Update like count
+                    const countSpan = button.querySelector('span');
+                    let count = parseInt(countSpan.textContent, 10);
+                    if (button.classList.contains('liked')) {
+                        countSpan.textContent = count + 1;
+                    } else {
+                        countSpan.textContent = Math.max(count - 1, 0);
+                    }
+                    const icon = button.querySelector('svg');
+                    if (icon) {
+                        icon.classList.toggle('text-red-500');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        
+        // Auto-hide flash messages
+        setTimeout(function() {
+            const flashMessages = document.querySelectorAll('.bg-green-50, .bg-red-50, .bg-yellow-50');
+            flashMessages.forEach(function(message) {
+                message.style.opacity = '0';
+                setTimeout(function() {
+                    message.remove();
+                }, 300);
+            });
+        }, 5000);
+    </script>
+</body>
+</html> 

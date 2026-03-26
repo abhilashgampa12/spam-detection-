@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Profile - Social Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .avatar-large {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500">
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/feed" class="text-xl font-bold text-gray-900">Spam Text Detection Over Social Media Usage: A Supervised Sampling Approach for the Social Web of Things</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/feed" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Feed</a>
+                    <a href="/friends" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Friends</a>
+                    <a href="/messages" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Messages</a>
+                    <a href="/profile" class="text-blue-600 hover:text-blue-700 px-3 py-2 rounded-md text-sm font-medium">Profile</a>
+                    <a href="/logout" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-sm p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Profile</h1>
+                <p class="text-gray-600">Viewing user profile</p>
+            </div>
+            <div class="text-center">
+                <img th:if="${profileUser.avatar}" th:src="${profileUser.avatar}" alt="Profile Picture" class="avatar-large mx-auto mb-4">
+                <div th:unless="${profileUser.avatar}" class="avatar-large mx-auto mb-4 bg-gray-300 flex items-center justify-center">
+                    <span class="text-gray-600 font-semibold text-4xl" th:text="${profileUser.fullName.substring(0, 1)}">U</span>
+                </div>
+            </div>
+            <div class="mt-6 space-y-4">
+                <div>
+                    <span class="font-medium text-gray-700">Full Name:</span>
+                    <span class="text-gray-900 ml-2" th:text="${profileUser.fullName}">User Name</span>
+                </div>
+                <div>
+                    <span class="font-medium text-gray-700">Username:</span>
+                    <span class="text-gray-900 ml-2" th:text="${profileUser.username}">username</span>
+                </div>
+                <div>
+                    <span class="font-medium text-gray-700">Email:</span>
+                    <span class="text-gray-900 ml-2" th:text="${profileUser.email}">email@example.com</span>
+                </div>
+                <div>
+                    <span class="font-medium text-gray-700">Bio:</span>
+                    <span class="text-gray-900 ml-2" th:text="${profileUser.bio}">Bio goes here</span>
+                </div>
+                <div>
+                    <span class="font-medium text-gray-700">Member since:</span>
+                    <span class="text-gray-900 ml-2" th:text="${#temporals.format(profileUser.createdAt, 'MMM dd, yyyy')}">Date</span>
+                </div>
+                <div>
+                    <span class="font-medium text-gray-700">Friends:</span>
+                    <span class="text-gray-900 ml-2" th:text="${profileUser.friends.size()} + ' friends'">0 friends</span>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center space-x-4">
+                <span th:if="${isFriend}" class="bg-green-100 text-green-700 px-4 py-2 rounded">You are friends</span>
+                <span th:if="${hasRequestSent}" class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded">Friend request sent</span>
+                <span th:if="${hasRequestReceived}" class="bg-blue-100 text-blue-700 px-4 py-2 rounded">Friend request received</span>
+            </div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="if(document.referrer){window.history.back();}else{window.location.href='/friends';}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded shadow">Back</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html> 

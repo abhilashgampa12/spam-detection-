@@ -1,0 +1,336 @@
+# SocialNet - Java Spring Boot Application Requirements
+# ===================================================
+
+# SYSTEM REQUIREMENTS
+# ===================
+
+# Java Runtime Environment
+java>=17.0.0
+# OpenJDK 17+ or Oracle JDK 17+
+# Download from: https://adoptium.net/ or https://www.oracle.com/java/technologies/downloads/
+
+# Build Tools (Choose one)
+# Option 1: Maven (Recommended)
+maven>=3.6.0
+# Download from: https://maven.apache.org/download.cgi
+# Or use: install-maven.bat (included in project)
+
+# Option 2: Gradle (Alternative)
+gradle>=8.0.0
+# Download from: https://gradle.org/releases/
+
+# Database (Choose one for production)
+# Option 1: MySQL (Production - External)
+mysql>=8.0.0
+# Download from: https://dev.mysql.com/downloads/mysql/
+# Or use: XAMPP, WAMP, or cloud MySQL service
+
+# Optional: Database Management Tools
+# SQLYog (MySQL GUI)
+# Download from: https://www.webyog.com/product/sqlyog
+
+# SPRING BOOT DEPENDENCIES
+# ========================
+
+# Core Spring Boot
+spring-boot-starter-parent>=3.2.0
+spring-boot-starter-web>=3.2.0
+spring-boot-starter-thymeleaf>=3.2.0
+spring-boot-starter-data-jpa>=3.2.0
+spring-boot-starter-validation>=3.2.0
+
+# Database Connectors
+mysql-connector-java>=8.0.33
+
+# JSON Processing
+jackson-databind>=2.15.0
+
+# Development Tools
+spring-boot-devtools>=3.2.0
+
+# Testing
+spring-boot-starter-test>=3.2.0
+
+# FRONTEND DEPENDENCIES
+# =====================
+
+# CSS Framework
+tailwindcss>=3.0.0
+# Included via CDN in templates
+
+# JavaScript Libraries
+# No external JS dependencies required
+# All functionality implemented server-side
+
+# TEMPLATE ENGINE
+# ===============
+
+# Thymeleaf
+thymeleaf>=3.1.0
+thymeleaf-spring6>=3.1.0
+
+# DATABASE SCHEMA
+# ===============
+
+# Required Tables (Auto-created by JPA)
+users
+posts
+comments
+messages
+user_friends
+user_friend_requests
+user_sent_requests
+post_likes
+
+# CONFIGURATION FILES
+# ===================
+
+# Application Properties
+application.properties
+application-mysql.properties
+
+# Build Configuration
+pom.xml
+build.gradle
+
+# Database Setup
+database/socialnet_mysql_setup.sql
+
+# DEVELOPMENT TOOLS
+# =================
+
+# IDE (Optional but recommended)
+# IntelliJ IDEA: https://www.jetbrains.com/idea/
+# Eclipse: https://www.eclipse.org/downloads/
+# VS Code: https://code.visualstudio.com/
+
+# Git (Version Control)
+git>=2.30.0
+# Download from: https://git-scm.com/downloads
+
+# BROWSER REQUIREMENTS
+# ====================
+
+# Modern Web Browser
+# Chrome >= 90.0
+# Firefox >= 88.0
+# Safari >= 14.0
+# Edge >= 90.0
+
+# NETWORK REQUIREMENTS
+# ====================
+
+# Local Development
+localhost:8080
+# H2 Console: localhost:8080/h2-console
+
+# Production
+# HTTPS support recommended
+# Domain name configuration
+# SSL certificate
+
+# SECURITY REQUIREMENTS
+# =====================
+
+# Authentication
+# Plain text passwords (as requested)
+# Session management
+# CSRF protection (built-in)
+
+# File Upload
+# Maximum file size: 10MB
+# Supported formats: Images (JPG, PNG, GIF)
+
+# PERFORMANCE REQUIREMENTS
+# ========================
+
+# Memory
+# Minimum: 512MB RAM
+# Recommended: 2GB+ RAM
+
+# Storage
+# Minimum: 100MB free space
+# Database: Varies based on usage
+
+# CPU
+# Minimum: 1 core
+# Recommended: 2+ cores
+
+# DEPLOYMENT REQUIREMENTS
+# =======================
+
+# Application Server
+# Embedded Tomcat (included with Spring Boot)
+# Or external Tomcat/Jetty/Undertow
+
+# Process Management
+# Systemd (Linux)
+# Windows Service
+# Docker containerization
+
+# Monitoring
+# Application logs
+# Database monitoring
+# Performance metrics
+
+# BACKUP REQUIREMENTS
+# ===================
+
+# Database Backup
+# Regular MySQL dumps
+# Automated backup scripts
+
+# Application Backup
+# Configuration files
+# User uploads
+# Log files
+
+# TESTING REQUIREMENTS
+# ====================
+
+# Unit Testing
+# JUnit 5
+# Mockito
+# Spring Boot Test
+
+# Integration Testing
+# TestContainers (optional)
+# Database testing
+
+# User Acceptance Testing
+# Demo accounts provided:
+# admin@demo.com / admin123
+# user@demo.com / user123
+# sarah@demo.com / sarah123
+
+# DOCUMENTATION REQUIREMENTS
+# ==========================
+
+# User Documentation
+README.md
+README1.md
+
+# Technical Documentation
+PROJECT_VERIFICATION_REPORT.md
+SECURITY_REMOVAL_SUMMARY.md
+BUILD_WITHOUT_MAVEN.md
+PLAIN_JAVA_VERSION.md
+APPLICATION_STATUS_REPORT.md
+
+# Database Documentation
+SQLYOG_SETUP_GUIDE.md
+
+# INSTALLATION STEPS
+# ==================
+
+# 1. Install Java 17+
+# 2. Install Maven (or use install-maven.bat)
+# 3. Clone/download project
+# 4. Run: mvn clean compile
+# 5. Run: mvn spring-boot:run
+# 6. Access: http://localhost:8080
+
+# PRODUCTION DEPLOYMENT
+# =====================
+
+# 1. Set up MySQL database
+# 2. Configure application-mysql.properties
+# 3. Build: mvn clean package
+# 4. Deploy JAR file
+# 5. Configure reverse proxy (nginx/Apache)
+# 6. Set up SSL certificate
+# 7. Configure monitoring
+
+# MAINTENANCE REQUIREMENTS
+# ========================
+
+# Regular Updates
+# Spring Boot version updates
+# Security patches
+# Database maintenance
+
+# Monitoring
+# Application health checks
+# Database performance monitoring
+# Error log monitoring
+
+# Backup Strategy
+# Daily database backups
+# Weekly full system backups
+# Configuration backup
+
+# SUPPORT REQUIREMENTS
+# ====================
+
+# Technical Support
+# Java/Spring Boot expertise
+# Database administration
+# Web server configuration
+
+# User Support
+# User documentation
+# FAQ section
+# Contact information
+
+# COMPLIANCE REQUIREMENTS
+# =======================
+
+# Data Protection
+# User privacy
+# Data retention policies
+# GDPR compliance (if applicable)
+
+# Security Standards
+# Input validation
+# SQL injection prevention
+# XSS protection
+
+# ACCESSIBILITY REQUIREMENTS
+# ==========================
+
+# Web Accessibility
+# WCAG 2.1 compliance
+# Screen reader support
+# Keyboard navigation
+
+# Mobile Responsiveness
+# Responsive design
+# Touch-friendly interface
+# Cross-browser compatibility
+
+# SCALABILITY REQUIREMENTS
+# ========================
+
+# Horizontal Scaling
+# Load balancer configuration
+# Database clustering
+# Session management
+
+# Vertical Scaling
+# Resource allocation
+# Performance optimization
+# Caching strategies
+
+# DISASTER RECOVERY
+# =================
+
+# Backup Strategy
+# Automated backups
+# Off-site storage
+# Recovery procedures
+
+# Business Continuity
+# Failover systems
+# Data recovery
+# Service restoration
+
+# ===================================================
+# END OF REQUIREMENTS
+# ===================================================
+
+# Notes:
+# - This requirements.txt is for documentation purposes
+# - Actual dependencies are managed by Maven/Gradle
+# - System requirements may vary based on usage
+# - Production deployment may require additional setup
+# - Regular updates and maintenance are recommended 
